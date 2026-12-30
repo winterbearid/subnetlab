@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SubnetLab — Bittensor incentive-mechanism stress tester</title>
+<style>
+  body{font-family:system-ui,sans-serif;margin:0;background:#0b1020;color:#e8ecf8}
+  main{max-width:960px;margin:0 auto;padding:24px 16px 48px}
+  h1{margin:0 0 4px} .sub{color:#9fb0d8;margin:0 0 20px}
+  .card{background:#141b33;border:1px solid #26325c;border-radius:12px;padding:16px;margin:16px 0}
+  label{display:inline-block;margin:4px 12px 4px 0;font-size:14px;color:#c6d2f2}
+  input,select{background:#0b1020;color:#e8ecf8;border:1px solid #33437a;border-radius:6px;padding:6px 8px}
+  button{background:#4f7cff;color:#fff;border:0;border-radius:8px;padding:9px 18px;font-weight:600;cursor:pointer}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{text-align:left;padding:6px 8px;border-bottom:1px solid #26325c}
+  .bar{height:10px;background:#26325c;border-radius:5px;overflow:hidden;min-width:90px}
+  .bar>i{display:block;height:100%;background:#4f7cff}
+  .bad{color:#ff8a8a}.good{color:#8affc1}.muted{color:#9fb0d8;font-size:13px}
+  .kpis{display:flex;gap:12px;flex-wrap:wrap}
+  .kpi{flex:1 1 160px;background:#0b1020;border:1px solid #26325c;border-radius:10px;padding:12px}
+  .kpi b{font-size:22px;display:block}
+</style>
+</head>
+<body>
+<main>
+  <h1>SubnetLab</h1>
+  <p class="sub">A local, deterministic stress tester for Bittensor subnet incentive mechanisms.
+  No wallet, no testnet, no token — simulate miners, validators, consensus and emission,
+  then attack your own mechanism before you deploy it. <span class="muted">@winterbearid</span></p>
+
+  <div class="card">
+    <label>Scenario <select id="scenario"></select></label>
+    <label>Seed <input id="seed" type="number" value="42" style="width:80px"></label>
+    <label>Miners <input id="miners" type="number" value="24" min="4" max="200" style="width:70px"></label>
+    <label>Validators <input id="validators" type="number" value="10" min="2" max="64" style="width:70px"></label>
+    <label>Tempos <input id="tempos" type="number" value="12" min="1" max="500" style="width:70px"></label>
+    <label>Speed weight <input id="speedWeight" type="number" value="0.35" step="0.05" min="0" max="2" style="width:70px"></label>
+    <button id="run">Run simulation</button>
+    <p class="muted">Model assumptions (simplified, labelled): emission split 41% miners / 41% validators /
+    18% subnet owner per tempo; stake-weighted consensus over normalized validator weights;
+    validator pay scales with stake and alignment to consensus. A sandbox, not an exact
+    on-chain Yuma Consensus replica.</p>
+  </div>
+
+  <div class="card"><h2>Attack comparison (same seed)</h2><div id="compare"></div></div>
+  <div class="card"><h2 id="detailTitle">Scenario detail</h2><div class="kpis" id="kpis"></div>
+    <h3>Top miners by emission</h3><div id="minersTable"></div>
+    <h3>Validators</h3><div id="validatorsTable"></div></div>
+</main>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
