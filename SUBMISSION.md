@@ -23,7 +23,7 @@ that total-based monitoring would miss.
 
 ## Submission checklist
 
-- [ ] Push public GitHub repo @winterbearid (subnetlab/) + GitHub Pages demo
+- [x] Push public GitHub repo @winterbearid/subnetlab (main ba0b8c5e); enable GitHub Pages main/root demo
 - [ ] Verify Pages URL live, screenshot dashboard (sybil + collusion scenarios)
 - [ ] Demo video / live walkthrough (screen-record the dashboard, ~2 min)
 - [ ] Pitch / go-to-market summary (1 page, from README sample findings)
@@ -36,3 +36,7 @@ that total-based monitoring would miss.
 Simplified, labelled model (41/41/18 emission split, stake-weighted consensus);
 not an exact Yuma Consensus replica. Value is comparative stress-testing of a
 mechanism design, not on-chain prediction.
+
+## Links (verified 31 Dec 2026)
+- Repository: https://github.com/winterbearid/subnetlab (public, main ba0b8c5ea13f182e953ed90da70854d725763265, HTTP 200)
+- Live demo (GitHub Pages main/root, pending enable, verify 200 after): https://winterbearid.github.io/subnetlab/
